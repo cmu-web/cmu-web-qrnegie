@@ -87,34 +87,32 @@
             >
           </div></div
         >
-        <div class="grid column3 nav cmu-on-this-page">
-          <p class="cmu-label">On This Page</p>
-          <div>
-            <div class="nav-list">
-              <ul>
-                <li><a href="#image-addresses">Image URLs</a></li>
-                <li><a href="#parameters">Parameters</a></li>
-                <li><a href="#styles">Style Values</a></li>
-              </ul>
-            </div>
-          </div>
-          <div>
-            <div class="nav-list">
-              <ul>
-                <li><a href="#content-types">Content Payloads</a></li>
-                <li><a href="#embedding">Embedding and Downloads</a></li>
-              </ul>
-            </div>
-          </div>
-          <div>
-            <div class="nav-list">
-              <ul>
-                <li><a href="#mcp">MCP Server</a></li>
-                <li><a href="#errors">Errors</a></li>
-              </ul>
-            </div>
-          </div>
-        </div>
+        <div class="grid column3 nav cmu-on-this-page"
+          ><p class="cmu-label">On This Page</p
+          ><div
+            ><div class="nav-list"
+              ><ul
+                ><li><a href="#image-addresses">Image URLs</a></li
+                ><li><a href="#styles">Style Values</a></li
+                ><li><a href="#content-types">Content Payloads</a></li></ul
+              ></div
+            ></div
+          ><div
+            ><div class="nav-list"
+              ><ul
+                ><li><a href="#parameters">Parameters</a></li
+                ><li><a href="#embedding">Embedding and Downloads</a></li></ul
+              ></div
+            ></div
+          ><div
+            ><div class="nav-list"
+              ><ul
+                ><li><a href="#mcp">MCP Server</a></li
+                ><li><a href="#errors">Errors</a></li></ul
+              ></div
+            ></div
+          ></div
+        >
         <div class="content wide"
           ><div>
             <h2 id="image-addresses" class="rule-top">Image URLs</h2>
@@ -140,55 +138,6 @@
             <pre
               class="cmu-snippet"
             ><code>https://qrnegie.andrew.cmu.edu/qr.svg?text=https%3A%2F%2Fwww.cmu.edu%2F&amp;style=mosaic&amp;width=1024</code></pre>
-            <h2 id="parameters" class="rule-top">Parameters</h2>
-            <table class="alternate cmu-full">
-              <thead
-                ><tr
-                  ><th scope="col">Parameter</th><th scope="col">Accepted Value</th
-                  ><th scope="col">Default</th></tr
-                ></thead
-              >
-              <tbody>
-                <tr
-                  ><th scope="row"><code>text</code></th
-                  ><td>Text or a link, up to 1024 UTF-8 bytes. URL-encode the complete value.</td
-                  ><td>Required</td></tr
-                >
-                <tr
-                  ><th scope="row"><code>style</code></th
-                  ><td>A value from the <a href="#styles">style table</a>.</td
-                  ><td><code>scotty</code></td></tr
-                >
-                <tr
-                  ><th scope="row"><code>width</code></th
-                  ><td
-                    >The width of the whole image in pixels, including the QR code's margin and
-                    design: a whole number up to 2048. The minimum depends on the style and
-                    content.</td
-                  ><td>512</td></tr
-                >
-                <tr
-                  ><th scope="row"><code>above</code>, <code>below</code></th
-                  ><td
-                    >One line above or below the code, up to 40 characters each. Letters, numbers,
-                    spaces and common punctuation; other characters return an error. Leave it blank
-                    for no line.</td
-                  ><td>None</td></tr
-                >
-                <tr
-                  ><th scope="row"><code>icon</code></th
-                  ><td
-                    >A
-                    <a class="external" href="https://icons.getbootstrap.com/">Bootstrap Icons</a>
-                    name, like <code>wifi</code> or <code>calendar-event</code>. Used only with
-                    <code>style=icon</code>. <a href="icons.json"><code>/icons.json</code></a> lists
-                    the available names. The Builder picks an icon for the content type unless you
-                    choose one.</td
-                  ><td><code>link-45deg</code></td></tr
-                >
-              </tbody></table
-            >
-            <p>Supply each parameter once. Unknown parameter names are rejected.</p>
             <h2 id="styles" class="rule-top">Style Values</h2>
             <!-- reference:start -->
             <table class="alternate cmu-full"
@@ -335,14 +284,6 @@
                   ><td>A complete destination URL or the text to display</td></tr
                 >
                 <tr
-                  ><th scope="row">Contact Card</th
-                  ><td>A vCard, beginning with <code>BEGIN:VCARD</code></td></tr
-                >
-                <tr
-                  ><th scope="row">Event</th
-                  ><td>An event, beginning with <code>BEGIN:VEVENT</code></td></tr
-                >
-                <tr
                   ><th scope="row">Email</th
                   ><td
                     >A <code>mailto:</code> address, optionally with a subject and message</td
@@ -365,6 +306,14 @@
                     network</td
                   ></tr
                 >
+                <tr
+                  ><th scope="row">Contact Card</th
+                  ><td>A vCard, beginning with <code>BEGIN:VCARD</code></td></tr
+                >
+                <tr
+                  ><th scope="row">Event</th
+                  ><td>An event, beginning with <code>BEGIN:VEVENT</code></td></tr
+                >
               </tbody></table
             >
             <p
@@ -382,6 +331,55 @@
   above: "Visit CMU",
 });
 const imageUrl = `https://qrnegie.andrew.cmu.edu/qr.svg?${query}`;</code></pre>
+            <h2 id="parameters" class="rule-top">Parameters</h2>
+            <table class="alternate cmu-full">
+              <thead
+                ><tr
+                  ><th scope="col">Parameter</th><th scope="col">Accepted Value</th
+                  ><th scope="col">Default</th></tr
+                ></thead
+              >
+              <tbody>
+                <tr
+                  ><th scope="row"><code>text</code></th
+                  ><td>Text or a link, up to 1024 UTF-8 bytes. URL-encode the complete value.</td
+                  ><td>Required</td></tr
+                >
+                <tr
+                  ><th scope="row"><code>style</code></th
+                  ><td>A value from the <a href="#styles">style table</a>.</td
+                  ><td><code>scotty</code></td></tr
+                >
+                <tr
+                  ><th scope="row"><code>width</code></th
+                  ><td
+                    >The width of the whole image in pixels, including the QR code's margin and
+                    design: a whole number up to 2048. The minimum depends on the style and
+                    content.</td
+                  ><td>512</td></tr
+                >
+                <tr
+                  ><th scope="row"><code>above</code>, <code>below</code></th
+                  ><td
+                    >One line above or below the code, up to 40 characters each. Letters, numbers,
+                    spaces and common punctuation; other characters return an error. Leave it blank
+                    for no line.</td
+                  ><td>None</td></tr
+                >
+                <tr
+                  ><th scope="row"><code>icon</code></th
+                  ><td
+                    >A
+                    <a class="external" href="https://icons.getbootstrap.com/">Bootstrap Icons</a>
+                    name, like <code>wifi</code> or <code>calendar-event</code>. Used only with
+                    <code>style=icon</code>. <a href="icons.json"><code>/icons.json</code></a> lists
+                    the available names. The Builder picks an icon for the content type unless you
+                    choose one.</td
+                  ><td><code>link-45deg</code></td></tr
+                >
+              </tbody></table
+            >
+            <p>Supply each parameter once. Unknown parameter names are rejected.</p>
             <h2 id="embedding" class="rule-top">Embedding and Downloads</h2>
             <p
               >Use an image URL directly in HTML. Escape its query separators as
