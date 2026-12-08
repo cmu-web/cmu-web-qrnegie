@@ -16,7 +16,7 @@ before changing anything. The rules agents most often break here:
   the Builder's menu, the Styles gallery and the Reference table, and
   `npm run examples` after changing how a style looks. Never edit the
   generated sections by hand.
-- Start each unlisted style's name with its collection's name and a hyphen
+- Prefix each unlisted style's name with its collection's name and a hyphen
   (e.g., `scc-go-board`).
 - Never say where an unlisted collection's artwork came from: not on the
   site, in code comments, docs or commit messages.

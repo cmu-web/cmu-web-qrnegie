@@ -209,7 +209,7 @@ group's logo in the center, on a white patch, as Basic Carnival
 logo in an image URL; each center logo is a style of its own, with its
 artwork in `assets/`. Name it "Basic" and the group's name, as Basic Scotty,
 Basic Dragon and Basic Carnival are, and list it first in its collection.
-Start each unlisted style's name with its collection's name and a hyphen
+Prefix each unlisted style's name with its collection's name and a hyphen
 (e.g., `scc-go-board`).
 
 These steps add Basic Sweepstakes, for a made-up Sweepstakes collection:
