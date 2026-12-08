@@ -1,14 +1,14 @@
 // The Computer Science collection's dragon styles. Both draw the School of
-// Computer Science dragon (assets/csd-dragon.svg, traced from the public
-// artwork, facing left as on the SCS logo). Mosaic Dragon follows Mosaic
-// Scotty's approach in code of its own, so Mosaic Scotty stays as it is.
+// Computer Science dragon (assets/csd-dragon.svg, facing left). Mosaic
+// Dragon follows Mosaic Scotty's approach in code of its own, so Mosaic
+// Scotty stays as it is.
 import sharp from "sharp";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { BitMatrix } from "qrcode";
 
-// The one file to replace with SCS's own artwork: an SVG with a viewBox,
-// drawn in any colors; Mosaic Dragon uses only its shape
+// The artwork: an SVG with a viewBox, drawn in any colors; Mosaic Dragon
+// uses only its shape
 const source = readFileSync(join(__dirname, "..", "assets", "csd-dragon.svg"), "utf8").trim();
 const box = /viewBox="\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)\s*"/.exec(source);
 if (!box) throw new Error("assets/csd-dragon.svg needs a viewBox");

@@ -10,7 +10,7 @@ import { solidPattern } from "./games";
 import { SizeError, fit, type Lines } from "./screens";
 import { clearSpot } from "./styles";
 
-// The IDeATe wordmark, traced: even strokes on a capital height of 100, a
+// The IDeATe wordmark: even strokes on a capital height of 100, a
 // wide D, narrow e's open at the lower right and a pointed A with a low
 // crossbar. The box runs from 0 to `width` across and 0 to 100 down. Strokes
 // are drawn centered on `strokes`; the A is a filled shape in `fills`.
