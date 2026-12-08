@@ -65,18 +65,18 @@ describe("QRnegie", () => {
           if (style === "block-monogram") expect(light).toBeLessThan(120);
           else if (
             [
-              "terminal",
-              "punch-card",
-              "engineering-paper",
-              "minefield",
-              "scantron",
-              "go-board",
-              "sea-battle",
-              "tic-tac-toe",
-              "circuit-board",
-              "breadboard",
-              "laser-cut",
-              "sewing-machine",
+              "mjs-terminal",
+              "mjs-punch-card",
+              "merichar-engineering-paper",
+              "merichar-minefield",
+              "merichar-scantron",
+              "scc-go-board",
+              "scc-sea-battle",
+              "scc-tic-tac-toe",
+              "ideate-circuit-board",
+              "ideate-breadboard",
+              "ideate-laser-cut",
+              "ideate-sewing-machine",
             ].includes(style)
           )
             expect(light).toBeGreaterThan(150);
@@ -120,18 +120,18 @@ describe("QRnegie", () => {
         if (
           [
             "kraus-campo",
-            "terminal",
-            "punch-card",
-            "engineering-paper",
-            "minefield",
-            "scantron",
-            "go-board",
-            "sea-battle",
-            "tic-tac-toe",
-            "circuit-board",
-            "breadboard",
-            "laser-cut",
-            "sewing-machine",
+            "mjs-terminal",
+            "mjs-punch-card",
+            "merichar-engineering-paper",
+            "merichar-minefield",
+            "merichar-scantron",
+            "scc-go-board",
+            "scc-sea-battle",
+            "scc-tic-tac-toe",
+            "ideate-circuit-board",
+            "ideate-breadboard",
+            "ideate-laser-cut",
+            "ideate-sewing-machine",
           ].includes(style)
         )
           expect(info.height).toBe(size);
@@ -276,6 +276,11 @@ describe("unlisted collections", () => {
     expect([...LISTED_STYLES].sort()).toEqual([...grouped].sort());
   });
 
+  it("starts each collection style's key with its collection's key", () => {
+    for (const [key, { styles }] of Object.entries(COLLECTIONS))
+      for (const style of styles) expect(style.startsWith(`${key}-`), style).toBe(true);
+  });
+
   for (const style of unlisted)
     it(`decodes ${style} at its minimum width`, async () => {
       const text = STYLE_DETAILS[style].example;
@@ -291,14 +296,14 @@ describe("unlisted collections", () => {
     });
 
   for (const style of [
-    "terminal",
-    "punch-card",
-    "engineering-paper",
-    "minefield",
-    "scantron",
-    "go-board",
-    "sea-battle",
-    "tic-tac-toe",
+    "mjs-terminal",
+    "mjs-punch-card",
+    "merichar-engineering-paper",
+    "merichar-minefield",
+    "merichar-scantron",
+    "scc-go-board",
+    "scc-sea-battle",
+    "scc-tic-tac-toe",
   ] as const)
     it(`letters ${style}'s lines inside its design and keeps the image square`, async () => {
       const text = STYLE_DETAILS[style].example;
@@ -334,7 +339,7 @@ describe("unlisted collections", () => {
       for (const length of [1, 10, 24, 27, 50, 100, 200, 500])
         boxes.add(
           String(
-            await cardBox(await qrImage("a".repeat(length), "punch-card", 1024, "png", lines)),
+            await cardBox(await qrImage("a".repeat(length), "mjs-punch-card", 1024, "png", lines)),
           ),
         );
       expect([...boxes]).toHaveLength(1);
@@ -345,7 +350,7 @@ describe("unlisted collections", () => {
     const app = createApp();
     const image = await request(app)
       .get("/qr.png")
-      .query({ text: "https://www.cs.cmu.edu/", style: "mosaic-dragon", width: "1024" })
+      .query({ text: "https://www.cs.cmu.edu/", style: "mjs-mosaic-dragon", width: "1024" })
       .expect(200);
     expect(await decode(image.body)).toBe("https://www.cs.cmu.edu/");
     const error = await request(app)
@@ -370,7 +375,7 @@ describe("unlisted collections", () => {
       }
       const result = await client.callTool({
         name: "generate_qr",
-        arguments: { text: "https://www.cs.cmu.edu/", style: "dragon", width: 512 },
+        arguments: { text: "https://www.cs.cmu.edu/", style: "mjs-dragon", width: 512 },
       });
       expect(result.isError).not.toBe(true);
       const png = (result.content as { type: string; data?: string }[]).find(
@@ -437,18 +442,18 @@ describe("style options", () => {
       get = (query: Record<string, string>) =>
         request(app)
           .get("/qr.svg")
-          .query({ text, style: "breadboard", width: "1024", ...query })
+          .query({ text, style: "ideate-breadboard", width: "1024", ...query })
           .expect(200);
     expect(String((await get({})).body)).toContain("#b3261e");
     expect(String((await get({ wires: "black" })).body)).not.toContain("#b3261e");
     const png = await request(app)
       .get("/qr.png")
-      .query({ text, style: "breadboard", width: "1024", wires: "black" })
+      .query({ text, style: "ideate-breadboard", width: "1024", wires: "black" })
       .expect(200);
     expect(await decode(png.body)).toBe(text);
     await request(app)
       .get("/qr.svg")
-      .query({ text, style: "breadboard", wires: "rainbow" })
+      .query({ text, style: "ideate-breadboard", wires: "rainbow" })
       .expect(400);
   });
 
@@ -457,17 +462,17 @@ describe("style options", () => {
       text = "https://ideate.cmu.edu/";
     const on = await request(app)
       .get("/qr.svg")
-      .query({ text, style: "circuit-board", width: "1024" })
+      .query({ text, style: "ideate-circuit-board", width: "1024" })
       .expect(200);
     const off = await request(app)
       .get("/qr.svg")
-      .query({ text, style: "circuit-board", width: "1024", frame: "off" })
+      .query({ text, style: "ideate-circuit-board", width: "1024", frame: "off" })
       .expect(200);
     expect(String(on.body)).toContain("<circle");
     expect(String(off.body)).not.toContain("<circle");
     const png = await request(app)
       .get("/qr.png")
-      .query({ text, style: "circuit-board", width: "1024", frame: "off" })
+      .query({ text, style: "ideate-circuit-board", width: "1024", frame: "off" })
       .expect(200);
     expect(await decode(png.body)).toBe(text);
     const plain = await request(app)
@@ -478,12 +483,12 @@ describe("style options", () => {
     expect(String(plain.body)).toBe(String(plainAlone.body));
     const bad = await request(app)
       .get("/qr.svg")
-      .query({ text, style: "circuit-board", frame: "maybe" })
+      .query({ text, style: "ideate-circuit-board", frame: "maybe" })
       .expect(400);
     expect(bad.text).toBe("Circuit Board takes frame=on or off.");
     await request(app)
       .get("/qr.svg")
-      .query({ text, style: "circuit-board", frame: ["on", "off"] })
+      .query({ text, style: "ideate-circuit-board", frame: ["on", "off"] })
       .expect(400);
   });
 
@@ -525,7 +530,7 @@ describe("style options", () => {
       };
       const board = await call({
         text: "https://ideate.cmu.edu/",
-        style: "circuit-board",
+        style: "ideate-circuit-board",
         width: 1024,
         options: { frame: "off" },
       });
@@ -539,7 +544,7 @@ describe("style options", () => {
       expect(plain.svg.searchParams.has("frame")).toBe(false);
       const bad = await client.callTool({
         name: "generate_qr",
-        arguments: { text: "Hi", style: "circuit-board", options: { frame: "maybe" } },
+        arguments: { text: "Hi", style: "ideate-circuit-board", options: { frame: "maybe" } },
       });
       expect(bad.isError).toBe(true);
     } finally {

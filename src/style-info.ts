@@ -8,30 +8,30 @@ export const STYLES = [
   "tilted-square",
   "block-monogram",
   "icon",
-  "mosaic-dragon",
-  "dragon",
-  "terminal",
-  "punch-card",
-  "engineering-paper",
-  "minefield",
-  "scantron",
-  "go-board",
-  "carnival-tent",
-  "sea-battle",
-  "tic-tac-toe",
-  "tartan-logo",
-  "mosaic-tartan",
+  "mjs-mosaic-dragon",
+  "mjs-dragon",
+  "mjs-terminal",
+  "mjs-punch-card",
+  "merichar-engineering-paper",
+  "merichar-minefield",
+  "merichar-scantron",
+  "scc-go-board",
+  "scc-carnival-tent",
+  "scc-sea-battle",
+  "scc-tic-tac-toe",
+  "thetartan-logo",
+  "thetartan-mosaic",
   "ideate-logo",
-  "circuit-board",
-  "breadboard",
-  "laser-cut",
-  "sewing-machine",
+  "ideate-circuit-board",
+  "ideate-breadboard",
+  "ideate-laser-cut",
+  "ideate-sewing-machine",
 ] as const;
 export type QrStyle = (typeof STYLES)[number];
 export const STYLE_NAMES: Record<QrStyle, string> = {
   plain: "Basic Black",
-  "tartan-logo": "Basic Tartan",
-  "mosaic-tartan": "Mosaic Tartan",
+  "thetartan-logo": "Basic Tartan",
+  "thetartan-mosaic": "Mosaic Tartan",
   scotty: "Basic Scotty",
   mosaic: "Mosaic Scotty",
   "kraus-campo": "Kraus Campo",
@@ -40,27 +40,27 @@ export const STYLE_NAMES: Record<QrStyle, string> = {
   "tilted-square": "Tilted Square",
   "block-monogram": "Block Monogram",
   icon: "Center Icon",
-  "mosaic-dragon": "Mosaic Dragon",
-  dragon: "Basic Dragon",
-  terminal: "Terminal",
-  "punch-card": "Punch Card",
-  "engineering-paper": "Engineering Paper",
-  minefield: "Minefield",
-  scantron: "Scantron",
-  "go-board": "Go Board",
-  "carnival-tent": "Basic Carnival",
-  "sea-battle": "Sea Battle",
-  "tic-tac-toe": "Tic-Tac-Toe",
+  "mjs-mosaic-dragon": "Mosaic Dragon",
+  "mjs-dragon": "Basic Dragon",
+  "mjs-terminal": "Terminal",
+  "mjs-punch-card": "Punch Card",
+  "merichar-engineering-paper": "Engineering Paper",
+  "merichar-minefield": "Minefield",
+  "merichar-scantron": "Scantron",
+  "scc-go-board": "Go Board",
+  "scc-carnival-tent": "Basic Carnival",
+  "scc-sea-battle": "Sea Battle",
+  "scc-tic-tac-toe": "Tic-Tac-Toe",
   "ideate-logo": "Basic IDeATe",
-  "circuit-board": "Circuit Board",
-  breadboard: "Breadboard",
-  "laser-cut": "Laser Cut",
-  "sewing-machine": "Sewing Machine",
+  "ideate-circuit-board": "Circuit Board",
+  "ideate-breadboard": "Breadboard",
+  "ideate-laser-cut": "Laser Cut",
+  "ideate-sewing-machine": "Sewing Machine",
 };
 export const MIN_MODULE: Record<QrStyle, number> = {
   plain: 3,
-  "tartan-logo": 3,
-  "mosaic-tartan": 6,
+  "thetartan-logo": 3,
+  "thetartan-mosaic": 6,
   scotty: 3,
   mosaic: 6,
   "kraus-campo": 6,
@@ -69,28 +69,28 @@ export const MIN_MODULE: Record<QrStyle, number> = {
   "tilted-square": 3,
   "block-monogram": 3,
   icon: 3,
-  "mosaic-dragon": 6,
-  dragon: 3,
-  terminal: 4,
-  "punch-card": 3,
-  "engineering-paper": 4,
-  minefield: 5,
-  scantron: 5,
-  "go-board": 5,
-  "carnival-tent": 3,
-  "sea-battle": 5,
-  "tic-tac-toe": 5,
+  "mjs-mosaic-dragon": 6,
+  "mjs-dragon": 3,
+  "mjs-terminal": 4,
+  "mjs-punch-card": 3,
+  "merichar-engineering-paper": 4,
+  "merichar-minefield": 5,
+  "merichar-scantron": 5,
+  "scc-go-board": 5,
+  "scc-carnival-tent": 3,
+  "scc-sea-battle": 5,
+  "scc-tic-tac-toe": 5,
   "ideate-logo": 3,
-  "circuit-board": 5,
-  breadboard: 5,
-  "laser-cut": 5,
-  "sewing-machine": 5,
+  "ideate-circuit-board": 5,
+  "ideate-breadboard": 5,
+  "ideate-laser-cut": 5,
+  "ideate-sewing-machine": 5,
 };
 // Shared by the renderer, Builder, reference pages and MCP guidance
 export const ERROR_CORRECTION: Record<QrStyle, "M" | "H"> = {
   plain: "M",
-  "tartan-logo": "H",
-  "mosaic-tartan": "H",
+  "thetartan-logo": "H",
+  "thetartan-mosaic": "H",
   scotty: "H",
   mosaic: "H",
   "kraus-campo": "H",
@@ -99,22 +99,22 @@ export const ERROR_CORRECTION: Record<QrStyle, "M" | "H"> = {
   "tilted-square": "M",
   "block-monogram": "M",
   icon: "H",
-  "mosaic-dragon": "H",
-  dragon: "H",
-  terminal: "M",
-  "punch-card": "H",
-  "engineering-paper": "H",
-  minefield: "H",
-  scantron: "H",
-  "go-board": "H",
-  "carnival-tent": "H",
-  "sea-battle": "H",
-  "tic-tac-toe": "H",
+  "mjs-mosaic-dragon": "H",
+  "mjs-dragon": "H",
+  "mjs-terminal": "M",
+  "mjs-punch-card": "H",
+  "merichar-engineering-paper": "H",
+  "merichar-minefield": "H",
+  "merichar-scantron": "H",
+  "scc-go-board": "H",
+  "scc-carnival-tent": "H",
+  "scc-sea-battle": "H",
+  "scc-tic-tac-toe": "H",
   "ideate-logo": "H",
-  "circuit-board": "H",
-  breadboard: "H",
-  "laser-cut": "H",
-  "sewing-machine": "H",
+  "ideate-circuit-board": "H",
+  "ideate-breadboard": "H",
+  "ideate-laser-cut": "H",
+  "ideate-sewing-machine": "H",
 };
 // The listed styles, by group, in the Builder, Styles and Reference. Styles in
 // a collection aren't listed here.
@@ -136,24 +136,30 @@ export const STYLE_GROUPS: Record<string, readonly QrStyle[]> = {
 export const COLLECTIONS: Record<string, { description: string; styles: readonly QrStyle[] }> = {
   ideate: {
     description: "Each design comes from IDeATe's labs and shops, with the IDeATe wordmark.",
-    styles: ["ideate-logo", "circuit-board", "breadboard", "laser-cut", "sewing-machine"],
+    styles: [
+      "ideate-logo",
+      "ideate-circuit-board",
+      "ideate-breadboard",
+      "ideate-laser-cut",
+      "ideate-sewing-machine",
+    ],
   },
   merichar: {
     description:
       "Each design comes from whatever was on the desk that day. Any theme you find is a coincidence.",
-    styles: ["engineering-paper", "minefield", "scantron"],
+    styles: ["merichar-engineering-paper", "merichar-minefield", "merichar-scantron"],
   },
   mjs: {
     description: "Each design comes from the School of Computer Science dragon or early computing.",
-    styles: ["dragon", "mosaic-dragon", "terminal", "punch-card"],
+    styles: ["mjs-dragon", "mjs-mosaic-dragon", "mjs-terminal", "mjs-punch-card"],
   },
   scc: {
     description: "Each design comes from game night in the committee room.",
-    styles: ["carnival-tent", "go-board", "sea-battle", "tic-tac-toe"],
+    styles: ["scc-carnival-tent", "scc-go-board", "scc-sea-battle", "scc-tic-tac-toe"],
   },
   thetartan: {
     description: "Designs using The Tartan newspaper's emblem.",
-    styles: ["tartan-logo", "mosaic-tartan"],
+    styles: ["thetartan-logo", "thetartan-mosaic"],
   },
 };
 // The styles listed for everyone, in STYLES order
@@ -183,7 +189,7 @@ export const STYLE_OPTIONS: Partial<Record<QrStyle, readonly StyleOption[]>> = {
       default: "link-45deg",
     },
   ],
-  "circuit-board": [
+  "ideate-circuit-board": [
     {
       name: "frame",
       label: "Frame",
@@ -193,7 +199,7 @@ export const STYLE_OPTIONS: Partial<Record<QrStyle, readonly StyleOption[]>> = {
       values: { on: "Show", off: "Hide" },
     },
   ],
-  breadboard: [
+  "ideate-breadboard": [
     {
       name: "wires",
       label: "Wires",
@@ -209,11 +215,11 @@ export const OPTION_NAMES = [
   ...new Set(Object.values(STYLE_OPTIONS).flatMap((options) => options.map(({ name }) => name))),
 ];
 export const STYLE_DETAILS: Record<QrStyle, { description: string; example: string }> = {
-  "tartan-logo": {
+  "thetartan-logo": {
     description: "The Tartan newspaper's emblem in the center of a QR code made of black squares.",
     example: "https://thetartan.org/",
   },
-  "mosaic-tartan": {
+  "thetartan-mosaic": {
     description:
       "The Tartan newspaper's emblem formed from black squares, with white centers carrying the QR code's light dots. Use a larger image to keep the emblem clear.",
     example: "https://thetartan.org/",
@@ -256,52 +262,52 @@ export const STYLE_DETAILS: Record<QrStyle, { description: string; example: stri
     description: "Black squares on white, without added artwork. Good for small spaces.",
     example: "https://www.cmu.edu/",
   },
-  "mosaic-dragon": {
+  "mjs-mosaic-dragon": {
     description:
       "The School of Computer Science dragon as a mosaic: red squares form the dragon, and a white center in a square carries the code's light dots.",
     example: "https://www.cs.cmu.edu/",
   },
-  dragon: {
+  "mjs-dragon": {
     description:
       "The School of Computer Science dragon inside a QR code made of black squares, with room for the artwork in the center.",
     example: "https://www.cs.cmu.edu/",
   },
-  terminal: {
+  "mjs-terminal": {
     description:
       "Check your baud rate, mind your escape sequences and leave the DIP switches alone. Text above and below prints as lines of output.",
     example: "https://www.cs.cmu.edu/~scsfacts/richards.html",
   },
-  "punch-card": {
+  "mjs-punch-card": {
     description:
       "Eighty columns, one URL and a quiet disregard for Hollerith encoding. Do not fold, spindle or mutilate.",
     example: "https://www.cs.cmu.edu/~mjs/",
   },
-  "engineering-paper": {
+  "merichar-engineering-paper": {
     description:
       "Cream engineering paper with squares colored in with a fat black marker, a stroke at a time, that happen to make a QR code.",
     example: "https://merichar.org/",
   },
-  minefield: {
+  "merichar-minefield": {
     description:
       "A tile board from the classic desktop game: the code's dark squares are mines on revealed tiles, with numbered tiles, a mine counter and the face button.",
     example: "https://merichar.org/",
   },
-  scantron: {
+  "merichar-scantron": {
     description:
       "A machine-scored quiz strip with green bracketed bubbles and timing marks down the edge: the code is made of answers, each dark square a bubble filled in.",
     example: "https://merichar.org/",
   },
-  "go-board": {
+  "scc-go-board": {
     description:
       "A wooden game board with a line through every square: the code's dark squares are black stones on the crossings, with a few white stones among them.",
     example: "https://www.cmu.edu/",
   },
-  "sea-battle": {
+  "scc-sea-battle": {
     description:
       "A naval guessing game's plotting grid, with numbers and letters along the edges: the code's dark squares are army-green warships, some sunk with black pegs in their holes, and black hit pegs, with a few miss rings.",
     example: "https://www.cmu.edu/",
   },
-  "tic-tac-toe": {
+  "scc-tic-tac-toe": {
     description:
       "A game played out on notebook paper, with the big # drawn in pencil: the code's dark squares are X's in marker, with a few red O's among them.",
     example: "https://www.cmu.edu/",
@@ -310,23 +316,23 @@ export const STYLE_DETAILS: Record<QrStyle, { description: string; example: stri
     description: "The IDeATe wordmark in the middle of a QR code made of black squares.",
     example: "https://ideate.cmu.edu/",
   },
-  "circuit-board": {
+  "ideate-circuit-board": {
     description: "A round circuit board, with the QR code drawn in navy traces ending in rings.",
     example: "https://ideate.cmu.edu/",
   },
-  breadboard: {
+  "ideate-breadboard": {
     description: "A solderless breadboard, with the QR code laid out in jumper wires and pins.",
     example: "https://ideate.cmu.edu/",
   },
-  "laser-cut": {
+  "ideate-laser-cut": {
     description: "A finger-jointed plywood panel on a laser cutter, with the QR code engraved.",
     example: "https://ideate.cmu.edu/",
   },
-  "sewing-machine": {
+  "ideate-sewing-machine": {
     description: "Linen on a sewing machine, with the QR code satin-stitched in violet thread.",
     example: "https://ideate.cmu.edu/",
   },
-  "carnival-tent": {
+  "scc-carnival-tent": {
     description:
       "The Spring Carnival tent in red, in the middle of a QR code made of black squares.",
     example: "https://www.cmu.edu/",

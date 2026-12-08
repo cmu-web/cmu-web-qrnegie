@@ -79,24 +79,24 @@ const INK: Record<QrStyle, string> = {
   "tilted-square": "#c41230",
   "block-monogram": "#941120",
   icon: "black",
-  "mosaic-dragon": "#221f1f",
-  dragon: "black",
-  terminal: "#33ff66",
-  "punch-card": "#3a3226",
-  "engineering-paper": "#141414",
-  minefield: "#222222",
-  scantron: "#111111",
-  "go-board": "#4a2f14",
-  "carnival-tent": "black",
-  "tartan-logo": "black",
-  "mosaic-tartan": "#231f20",
-  "sea-battle": "#1d3a5c",
-  "tic-tac-toe": "#8d939b",
+  "mjs-mosaic-dragon": "#221f1f",
+  "mjs-dragon": "black",
+  "mjs-terminal": "#33ff66",
+  "mjs-punch-card": "#3a3226",
+  "merichar-engineering-paper": "#141414",
+  "merichar-minefield": "#222222",
+  "merichar-scantron": "#111111",
+  "scc-go-board": "#4a2f14",
+  "scc-carnival-tent": "black",
+  "thetartan-logo": "black",
+  "thetartan-mosaic": "#231f20",
+  "scc-sea-battle": "#1d3a5c",
+  "scc-tic-tac-toe": "#8d939b",
   "ideate-logo": "black",
-  "circuit-board": "#eef0ff",
-  breadboard: "#6b675e",
-  "laser-cut": "#4a2b16",
-  "sewing-machine": "#3d2470",
+  "ideate-circuit-board": "#eef0ff",
+  "ideate-breadboard": "#6b675e",
+  "ideate-laser-cut": "#4a2b16",
+  "ideate-sewing-machine": "#3d2470",
 };
 // The image grows taller, with a band for each line outside the code's own
 // margin
@@ -362,7 +362,7 @@ export async function qrSvg(
   // mosaic addresses working with the smaller matrix used by earlier exports.
   const mosaicVersion = size >= (17 + 4 * 16 + 8) * MIN_MODULE.mosaic ? 16 : 9;
   const minimumVersion =
-    style === "mosaic" || style === "mosaic-dragon" || style === "mosaic-tartan"
+    style === "mosaic" || style === "mjs-mosaic-dragon" || style === "thetartan-mosaic"
       ? mosaicVersion
       : plainModules
         ? 1
@@ -373,18 +373,18 @@ export async function qrSvg(
   if (style === "tilted-square") return tiltedSquare(modules, size, labels);
   // These styles letter their own lines, inside their designs
   const framed = {
-    terminal,
-    "punch-card": punchCard,
-    "engineering-paper": engineeringPaper,
-    minefield,
-    scantron,
-    "go-board": goBoard,
-    "sea-battle": seaBattle,
-    "tic-tac-toe": ticTacToe,
-    "circuit-board": circuitBoard,
-    breadboard,
-    "laser-cut": laserCut,
-    "sewing-machine": sewingMachine,
+    "mjs-terminal": terminal,
+    "mjs-punch-card": punchCard,
+    "merichar-engineering-paper": engineeringPaper,
+    "merichar-minefield": minefield,
+    "merichar-scantron": scantron,
+    "scc-go-board": goBoard,
+    "scc-sea-battle": seaBattle,
+    "scc-tic-tac-toe": ticTacToe,
+    "ideate-circuit-board": circuitBoard,
+    "ideate-breadboard": breadboard,
+    "ideate-laser-cut": laserCut,
+    "ideate-sewing-machine": sewingMachine,
   } as const;
   if (style in framed)
     try {
@@ -404,9 +404,9 @@ export async function qrSvg(
   const scale = Math.floor(size / total),
     offset = Math.floor((size - total * scale) / 2) + (4 + border) * scale;
   const cells =
-    style === "mosaic-dragon"
+    style === "mjs-mosaic-dragon"
       ? await mosaicDragonCells(modules)
-      : style === "mosaic-tartan"
+      : style === "thetartan-mosaic"
         ? await mosaicTartanCells(modules)
         : await styledCells(modules, style);
   let mark = "";
@@ -428,7 +428,7 @@ export async function qrSvg(
       );
     mark = `<rect x="${spot.x}" y="${spot.y}" width="${width + 2}" height="${height + 2}" fill="white" shape-rendering="crispEdges"/><svg x="${spot.x + 1}" y="${spot.y + 1}" width="${width}" height="${height}" viewBox="0 0 330.17 443.51">${scotty}</svg>`;
   }
-  if (style === "dragon") {
+  if (style === "mjs-dragon") {
     // Basic Dragon, as Basic Scotty: the dragon, about a fifth of the code's
     // width, on a white patch with a module of space around it; smaller when
     // a dense code leaves no room
@@ -445,7 +445,7 @@ export async function qrSvg(
       );
     mark = `<rect x="${spot.x}" y="${spot.y}" width="${width + 2}" height="${height + 2}" fill="white" shape-rendering="crispEdges"/><svg x="${spot.x + 1}" y="${spot.y + 1}" width="${width}" height="${height}" viewBox="0 0 ${DRAGON_WIDTH} ${DRAGON_HEIGHT}">${dragon}</svg>`;
   }
-  if (style === "carnival-tent") {
+  if (style === "scc-carnival-tent") {
     // Basic Carnival, as Basic Scotty: the tent, about a fifth of the code's
     // width, on a white patch with a module of space around it; smaller when
     // a dense code leaves no room
@@ -462,7 +462,7 @@ export async function qrSvg(
       );
     mark = `<rect x="${spot.x}" y="${spot.y}" width="${width + 2}" height="${height + 2}" fill="white" shape-rendering="crispEdges"/><svg x="${spot.x + 1}" y="${spot.y + 1}" width="${width}" height="${height}" viewBox="0 0 ${TENT_WIDTH} ${TENT_HEIGHT}">${tent}</svg>`;
   }
-  if (style === "tartan-logo") {
+  if (style === "thetartan-logo") {
     // Basic Tartan, as Basic Scotty: the emblem, about a fifth of the code's
     // width, on a white patch with a module of space around it; smaller when
     // a dense code leaves no room

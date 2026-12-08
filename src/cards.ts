@@ -116,11 +116,11 @@ export function punchCard(modules: BitMatrix, size: number, lines: Lines) {
     q = n + 8,
     top = lines.above ? CARD.typeRow : CARD.edge,
     bottom = lines.below ? CARD.typeRow : CARD.edge;
-  if (!Number.isInteger(size) || size > 2048) fit("punch-card", 1, size);
+  if (!Number.isInteger(size) || size > 2048) fit("mjs-punch-card", 1, size);
   // The smallest width with at least MIN_MODULE pixels per module
   let minimum = 64;
-  while (moduleFor(q, cardBox(minimum).u, top, bottom) < MIN_MODULE["punch-card"]) minimum++;
-  if (size < minimum) fit("punch-card", minimum / MIN_MODULE["punch-card"], size);
+  while (moduleFor(q, cardBox(minimum).u, top, bottom) < MIN_MODULE["mjs-punch-card"]) minimum++;
+  if (size < minimum) fit("mjs-punch-card", minimum / MIN_MODULE["mjs-punch-card"], size);
   const { width: cardWidth, height: cardHeight, u } = cardBox(size),
     k = moduleFor(q, u, top, bottom),
     // A slot's horizontal pitch
@@ -271,7 +271,7 @@ export function scantron(modules: BitMatrix, size: number, lines: Lines) {
     width = edge + markCol + numberCol + q + sideCol + edge,
     height = edge + head + q + foot + edge,
     span = Math.max(width, height),
-    k = fit("scantron", span, size),
+    k = fit("merichar-scantron", span, size),
     left = Math.round((size - width * k) / 2),
     top = Math.round((size - height * k) / 2),
     dark = darkAt(modules),

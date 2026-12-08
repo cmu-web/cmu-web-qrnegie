@@ -205,10 +205,13 @@ designs of its own without adding them to everyone's list.
 
 Start a new collection with the simple style: a plain black code with the
 group's logo in the center, on a white patch, as Basic Carnival
-(`carnival-tent`, in the `scc` collection) does. There's no option to pass a
+(`scc-carnival-tent`, in the `scc` collection) does. There's no option to pass a
 logo in an image URL; each center logo is a style of its own, with its
 artwork in `assets/`. Name it "Basic" and the group's name, as Basic Scotty,
 Basic Dragon and Basic Carnival are, and list it first in its collection.
+Start each unlisted style's name with its collection's name and a hyphen
+(e.g., `scc-go-board`).
+
 These steps add Basic Sweepstakes, for a made-up Sweepstakes collection:
 
 1. **The artwork:** add the logo to `assets/` as an SVG with a `viewBox`
@@ -231,7 +234,7 @@ These steps add Basic Sweepstakes, for a made-up Sweepstakes collection:
    leaves collection styles out on its own, and the docs check fails if a
    style is in neither or both.
 5. **Drawing it:** in `qrSvg` in `src/qr.ts`, import the new module and copy
-   Basic Carnival's block (`if (style === "carnival-tent")`) for the new key,
+   Basic Carnival's block (`if (style === "scc-carnival-tent")`) for the new key,
    with its own names and a message that names the logo ("This content
    leaves no room for the logo…").
 6. **Docs and examples:** `make docs` regenerates the Builder's menu,
@@ -241,7 +244,8 @@ These steps add Basic Sweepstakes, for a made-up Sweepstakes collection:
    About and the other pages, and don't name where its artwork came from
    in the site, code comments or commit messages.
 7. **Check it** with `make check`. The tests confirm every collection
-   style is unlisted and every listed style is in a group.
+   style is unlisted, starts with its collection's key and every listed
+   style is in a group.
 
 To try it, run `make run` and open
 http://127.0.0.1:3300/styles.html?collection=sweepstakes. The browser

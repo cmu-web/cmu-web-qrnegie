@@ -150,7 +150,7 @@ export function circuitBoard(
     radius = Math.hypot(q / 2 + 0.6, tall / 2 + 0.6) + 1.6,
     side = board ? Math.ceil(2 * radius) : tall,
     c = side / 2,
-    k = fit("circuit-board", side, size),
+    k = fit("ideate-circuit-board", side, size),
     offset = Math.round((size - side * k) / 2),
     x = Math.floor(c - q / 2),
     top = Math.floor(c - tall / 2),
@@ -293,7 +293,7 @@ export function breadboard(
 ) {
   const colors = lines.options?.wires === "black" ? WIRES.slice(0, 1) : WIRES;
   const border = 4,
-    l = layout("breadboard", modules, size, lines, border),
+    l = layout("ideate-breadboard", modules, size, lines, border),
     n = modules.size,
     side = l.side,
     ox = l.x + 4,
@@ -404,7 +404,7 @@ const LASER = {
 };
 export function laserCut(modules: BitMatrix, size: number, lines: Lines) {
   const border = 4,
-    l = layout("laser-cut", modules, size, lines, border),
+    l = layout("ideate-laser-cut", modules, size, lines, border),
     n = modules.size,
     side = l.side,
     ox = l.x + 4,
@@ -515,7 +515,7 @@ export function sewingMachine(modules: BitMatrix, size: number, lines: Lines) {
     fy1 = top + above + q + below + 1,
     frontHeight = 1.2,
     side = Math.ceil(fy1 + 1.2 + frontHeight),
-    k = fit("sewing-machine", side, size),
+    k = fit("ideate-sewing-machine", side, size),
     offset = Math.round((size - side * k) / 2),
     x = Math.floor((side - q) / 2),
     y = Math.round(top + above),

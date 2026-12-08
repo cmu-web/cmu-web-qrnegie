@@ -107,7 +107,7 @@ export function terminal(modules: BitMatrix, size: number, lines: Lines) {
     width = caseWidth,
     height = caseHeight + keyGap + keyboard,
     span = Math.max(width, height) + 1,
-    k = fit("terminal", span, size),
+    k = fit("mjs-terminal", span, size),
     left = Math.round((size - width * k) / 2),
     topPx = Math.round((size - height * k) / 2),
     // The opening in the case's front, the bezel inside it and the screen
