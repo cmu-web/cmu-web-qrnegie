@@ -1,8 +1,8 @@
 import express from "express";
 import path from "node:path";
-import { qrImage, GenerateError, LABEL_LIMIT, iconNames } from "./qr";
+import { qrImage, GenerateError, LABEL_LIMIT, iconNames, styleOptions } from "./qr";
 import { mountMcp } from "./mcp";
-import { LISTED_STYLES } from "./style-info";
+import { LISTED_STYLES, OPTION_NAMES } from "./style-info";
 import { STYLES, type QrStyle } from "./styles";
 
 // The styles everyone sees, for error messages: "a, b or c"
@@ -30,14 +30,16 @@ export function createApp() {
   });
   app.get(["/qr.svg", "/qr.png"], async (req, res) => {
     try {
-      const { text, style = "scotty", width = "512", above, below, icon } = req.query;
+      const { text, style = "scotty", width = "512", above, below } = req.query;
       if (
         Object.keys(req.query).some(
-          (k) => !["text", "style", "width", "above", "below", "icon"].includes(k),
+          (k) => !["text", "style", "width", "above", "below", ...OPTION_NAMES].includes(k),
         ) ||
         (above !== undefined && typeof above !== "string") ||
         (below !== undefined && typeof below !== "string") ||
-        (icon !== undefined && typeof icon !== "string") ||
+        OPTION_NAMES.some(
+          (name) => req.query[name] !== undefined && typeof req.query[name] !== "string",
+        ) ||
         typeof text !== "string" ||
         typeof style !== "string" ||
         !STYLES.includes(style as QrStyle) ||
@@ -51,7 +53,7 @@ export function createApp() {
       const image = await qrImage(text, style as QrStyle, Number(width), format, {
         above,
         below,
-        icon,
+        options: styleOptions(style as QrStyle, req.query),
       });
       res
         .set({

@@ -56,8 +56,10 @@ describe("QRnegie", () => {
           // Block Monogram's code is inverted: its margin is the dark red of
           // its block. Terminal's margin is lit green phosphor, Punch Card's
           // cream card, Engineering Paper's pale green paper, Minefield's
-          // revealed tiles, Scantron's sheet, Go Board's wood, Sea Battle's sea and Tic-Tac-Toe's paper: light but not
-          // pale. Everywhere else it's light, not necessarily white: Kraus
+          // revealed tiles, Scantron's sheet, Go Board's wood, Sea Battle's
+          // sea, Tic-Tac-Toe's paper, Circuit Board's pale middle,
+          // Breadboard's plastic, Laser Cut's plywood and Sewing Machine's
+          // linen: light but not pale. Everywhere else it's light, not necessarily white: Kraus
           // Campo's margin has faint tiles.
           const light = 0.299 * r + 0.587 * g + 0.114 * b;
           if (style === "block-monogram") expect(light).toBeLessThan(120);
@@ -71,6 +73,10 @@ describe("QRnegie", () => {
               "go-board",
               "sea-battle",
               "tic-tac-toe",
+              "circuit-board",
+              "breadboard",
+              "laser-cut",
+              "sewing-machine",
             ].includes(style)
           )
             expect(light).toBeGreaterThan(150);
@@ -122,6 +128,10 @@ describe("QRnegie", () => {
             "go-board",
             "sea-battle",
             "tic-tac-toe",
+            "circuit-board",
+            "breadboard",
+            "laser-cut",
+            "sewing-machine",
           ].includes(style)
         )
           expect(info.height).toBe(size);
@@ -378,17 +388,21 @@ describe("unlisted collections", () => {
     }
   });
 
-  it("puts each collection's styles in templates on the Builder, Styles and Reference", () => {
+  it("puts each collection's styles and options in templates on the Builder, Styles and Reference", () => {
     for (const page of ["builder", "styles", "reference"]) {
       const html = readFileSync(join(__dirname, "..", "docs", `${page}.html`), "utf8");
       for (const [key, { styles }] of Object.entries(COLLECTIONS)) {
-        const template = new RegExp(
-          `<template data-collection="${key}"[^>]*>([\\s\\S]*?)</template\\s*>`,
-        ).exec(html);
-        expect(template, `${page} has a ${key} template`).not.toBeNull();
-        const outside = html.replace(template![0], "");
+        // Its templates: its styles and, on some pages, their options
+        const templates = [
+          ...html.matchAll(
+            new RegExp(`<template data-collection="${key}"[^>]*>([\\s\\S]*?)</template\\s*>`, "g"),
+          ),
+        ];
+        expect(templates.length, `${page} has a ${key} template`).toBeGreaterThan(0);
+        const inside = templates.map((t) => t[1]).join(""),
+          outside = templates.reduce((rest, t) => rest.replace(t[0], ""), html);
         for (const style of styles) {
-          expect(template![1]).toContain(style);
+          expect(inside).toContain(style);
           expect(outside).not.toContain(`"${style}"`);
           expect(outside).not.toContain(`style-${style}"`);
         }
@@ -405,5 +419,144 @@ describe("unlisted collections", () => {
         .map((key) => JSON.stringify(key))
         .join(", ")}];`,
     );
+  });
+});
+
+describe("style options", () => {
+  const decode = async (image: Buffer) => {
+    const { data, info } = await sharp(image)
+      .ensureAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    return jsQR(new Uint8ClampedArray(data), info.width, info.height)?.data;
+  };
+
+  it("draws Breadboard's wires in color or black, and both scan", async () => {
+    const app = createApp(),
+      text = "https://ideate.cmu.edu/",
+      get = (query: Record<string, string>) =>
+        request(app)
+          .get("/qr.svg")
+          .query({ text, style: "breadboard", width: "1024", ...query })
+          .expect(200);
+    expect(String((await get({})).body)).toContain("#b3261e");
+    expect(String((await get({ wires: "black" })).body)).not.toContain("#b3261e");
+    const png = await request(app)
+      .get("/qr.png")
+      .query({ text, style: "breadboard", width: "1024", wires: "black" })
+      .expect(200);
+    expect(await decode(png.body)).toBe(text);
+    await request(app)
+      .get("/qr.svg")
+      .query({ text, style: "breadboard", wires: "rainbow" })
+      .expect(400);
+  });
+
+  it("applies a style's option in image URLs and ignores it for other styles", async () => {
+    const app = createApp(),
+      text = "https://ideate.cmu.edu/";
+    const on = await request(app)
+      .get("/qr.svg")
+      .query({ text, style: "circuit-board", width: "1024" })
+      .expect(200);
+    const off = await request(app)
+      .get("/qr.svg")
+      .query({ text, style: "circuit-board", width: "1024", frame: "off" })
+      .expect(200);
+    expect(String(on.body)).toContain("<circle");
+    expect(String(off.body)).not.toContain("<circle");
+    const png = await request(app)
+      .get("/qr.png")
+      .query({ text, style: "circuit-board", width: "1024", frame: "off" })
+      .expect(200);
+    expect(await decode(png.body)).toBe(text);
+    const plain = await request(app)
+      .get("/qr.svg")
+      .query({ text, style: "plain", frame: "off" })
+      .expect(200);
+    const plainAlone = await request(app).get("/qr.svg").query({ text, style: "plain" });
+    expect(String(plain.body)).toBe(String(plainAlone.body));
+    const bad = await request(app)
+      .get("/qr.svg")
+      .query({ text, style: "circuit-board", frame: "maybe" })
+      .expect(400);
+    expect(bad.text).toBe("Circuit Board takes frame=on or off.");
+    await request(app)
+      .get("/qr.svg")
+      .query({ text, style: "circuit-board", frame: ["on", "off"] })
+      .expect(400);
+  });
+
+  it("keeps an unlisted style's options out of public errors and MCP descriptions", async () => {
+    const app = createApp();
+    const error = await request(app).get("/qr.svg").query({ text: "Hi", width: "x" }).expect(400);
+    expect(error.text).not.toContain("frame=");
+    const server = createMcp(),
+      client = new Client({ name: "test", version: "1" });
+    const [a, b] = InMemoryTransport.createLinkedPair();
+    await server.connect(a);
+    await client.connect(b);
+    try {
+      const tools = JSON.stringify((await client.listTools()).tools);
+      const guide = JSON.stringify(await client.callTool({ name: "get_guide", arguments: {} }));
+      expect(tools).not.toContain("frame=");
+      expect(guide).not.toContain("frame=");
+    } finally {
+      await client.close();
+      await server.close();
+    }
+  });
+
+  it("takes a style's options in generate_qr and keeps them in its URLs", async () => {
+    const server = createMcp(),
+      client = new Client({ name: "test", version: "1" });
+    const [a, b] = InMemoryTransport.createLinkedPair();
+    await server.connect(a);
+    await client.connect(b);
+    try {
+      const call = async (args: Record<string, unknown>) => {
+        const result = await client.callTool({ name: "generate_qr", arguments: args });
+        expect(result.isError).not.toBe(true);
+        const content = result.content as { type: string; data?: string; text?: string }[];
+        return {
+          png: Buffer.from(content.find((item) => item.type === "image")!.data!, "base64"),
+          svg: new URL(JSON.parse(content.find((item) => item.type === "text")!.text!).svg),
+        };
+      };
+      const board = await call({
+        text: "https://ideate.cmu.edu/",
+        style: "circuit-board",
+        width: 1024,
+        options: { frame: "off" },
+      });
+      expect(board.svg.searchParams.get("frame")).toBe("off");
+      expect(await decode(board.png)).toBe("https://ideate.cmu.edu/");
+      for (const args of [{ icon: "wifi" }, { options: { icon: "wifi" } }]) {
+        const icon = await call({ text: "https://www.cmu.edu/", style: "icon", ...args });
+        expect(icon.svg.searchParams.get("icon")).toBe("wifi");
+      }
+      const plain = await call({ text: "Hi", style: "plain", options: { frame: "off" } });
+      expect(plain.svg.searchParams.has("frame")).toBe(false);
+      const bad = await client.callTool({
+        name: "generate_qr",
+        arguments: { text: "Hi", style: "circuit-board", options: { frame: "maybe" } },
+      });
+      expect(bad.isError).toBe(true);
+    } finally {
+      await client.close();
+      await server.close();
+    }
+  });
+
+  it("documents each option with its style, an unlisted style's only in its collection", () => {
+    const reference = readFileSync(join(__dirname, "..", "docs", "reference.html"), "utf8"),
+      builder = readFileSync(join(__dirname, "..", "docs", "builder.html"), "utf8");
+    const outside = (html: string) =>
+      html.replace(/<template data-collection="[^"]*"\s*>[\s\S]*?<\/template\s*>/g, "");
+    expect(outside(reference)).toContain("<code>icon</code>");
+    expect(outside(reference)).not.toContain("<code>frame</code>");
+    expect(reference).toContain("<code>frame</code>");
+    expect(outside(builder)).not.toContain('name="frame"');
+    expect(builder).toContain('name="frame"');
   });
 });

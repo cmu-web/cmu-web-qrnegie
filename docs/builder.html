@@ -129,6 +129,21 @@
                         >Center Icon</option
                       ></optgroup
                     >
+                    <template data-collection="ideate"
+                      ><optgroup label="Unlisted: ideate"
+                        ><option value="ideate-logo" data-text="https://ideate.cmu.edu/"
+                          >Basic IDeATe</option
+                        ><option value="circuit-board" data-text="https://ideate.cmu.edu/"
+                          >Circuit Board</option
+                        ><option value="breadboard" data-text="https://ideate.cmu.edu/"
+                          >Breadboard</option
+                        ><option value="laser-cut" data-text="https://ideate.cmu.edu/"
+                          >Laser Cut</option
+                        ><option value="sewing-machine" data-text="https://ideate.cmu.edu/"
+                          >Sewing Machine</option
+                        ></optgroup
+                      ></template
+                    >
                     <template data-collection="merichar"
                       ><optgroup label="Unlisted: merichar"
                         ><option value="engineering-paper" data-text="https://merichar.org/"
@@ -602,6 +617,28 @@
                       >, like wifi or calendar-event. Leave blank to match the content type.</p
                     >
                   </div>
+                  <!-- builder-options:start -->
+
+                  <template data-collection="ideate"
+                    ><div data-qr-option="circuit-board" hidden
+                      ><label for="qr-option-circuit-board-frame">Frame</label
+                      ><select id="qr-option-circuit-board-frame" name="frame" data-default="on"
+                        ><option value="on">Show</option
+                        ><option value="off">Hide</option></select
+                      ></div
+                    ><div data-qr-option="breadboard" hidden
+                      ><label for="qr-option-breadboard-wires">Wires</label
+                      ><select id="qr-option-breadboard-wires" name="wires" data-default="color"
+                        ><option value="color">Colorful</option
+                        ><option value="black">Black</option></select
+                      ></div
+                    ></template
+                  >
+                  <template data-collection="merichar"></template>
+                  <template data-collection="mjs"></template>
+                  <template data-collection="scc"></template>
+                  <template data-collection="thetartan"></template>
+                  <!-- builder-options:end -->
                   <label for="qr-above">Text Above</label>
                   <input
                     type="text"

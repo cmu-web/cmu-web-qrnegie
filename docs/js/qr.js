@@ -57,6 +57,15 @@
   };
   var iconNames = [],
     loadingIcons;
+  // Each style's own options (data-qr-option, from npm run docs): shown
+  // while their style is chosen
+  var styleOptions = Array.from(document.querySelectorAll("[data-qr-option]"));
+  function showOptions() {
+    styleOptions.forEach(function (field) {
+      field.hidden = field.dataset.qrOption !== style.value;
+    });
+  }
+
   function describeIcon() {
     byId("qr-icon-field").hidden = style.value !== "icon";
     icon.placeholder = kindIcons[kind.value];
@@ -445,6 +454,17 @@
   });
   above.value = start.get("above") || "";
   icon.value = start.get("icon") || "";
+  styleOptions.forEach(function (field) {
+    var select = field.querySelector("select");
+    select.value = select.dataset.default;
+    if (
+      Array.from(select.options).some(function (option) {
+        return option.value === start.get(select.name);
+      })
+    )
+      select.value = start.get(select.name);
+    select.addEventListener("change", update);
+  });
   below.value = start.get("below") || "";
   // Blank text means the style's own, shown as the placeholder
   text.value = start.get("text") || "";
@@ -525,6 +545,13 @@
       params.set("icon", icon.value.trim() || icon.placeholder);
       if (icon.value.trim()) state.set("icon", icon.value.trim());
     }
+    // The style's options, when changed from their defaults
+    styleOptions.forEach(function (field) {
+      var select = field.querySelector("select");
+      if (field.dataset.qrOption !== style.value || select.value === select.dataset.default) return;
+      params.set(select.name, select.value);
+      state.set(select.name, select.value);
+    });
     // Text above and below, when there's more than space
     [above, below].forEach(function (field) {
       if (field.value.trim()) {
@@ -621,6 +648,7 @@
     text.placeholder = startingText();
     describeStyle();
     describeIcon();
+    showOptions();
     update();
   });
   width.addEventListener("change", update);
@@ -841,5 +869,6 @@
   showKind();
   describeStyle();
   describeIcon();
+  showOptions();
   update();
 })();

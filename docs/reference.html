@@ -193,6 +193,30 @@
                   ><td><code>icon</code></td
                   ><td>High</td><td>3</td></tr
                 >
+                <template data-collection="ideate"
+                  ><tr
+                    ><th scope="row"><a href="styles.html#style-ideate-logo">Basic IDeATe</a></th
+                    ><td><code>ideate-logo</code></td
+                    ><td>High</td><td>3</td></tr
+                  ><tr
+                    ><th scope="row"><a href="styles.html#style-circuit-board">Circuit Board</a></th
+                    ><td><code>circuit-board</code></td
+                    ><td>High</td><td>5</td></tr
+                  ><tr
+                    ><th scope="row"><a href="styles.html#style-breadboard">Breadboard</a></th
+                    ><td><code>breadboard</code></td
+                    ><td>High</td><td>5</td></tr
+                  ><tr
+                    ><th scope="row"><a href="styles.html#style-laser-cut">Laser Cut</a></th
+                    ><td><code>laser-cut</code></td
+                    ><td>High</td><td>5</td></tr
+                  ><tr
+                    ><th scope="row"
+                      ><a href="styles.html#style-sewing-machine">Sewing Machine</a></th
+                    ><td><code>sewing-machine</code></td
+                    ><td>High</td><td>5</td></tr
+                  ></template
+                >
                 <template data-collection="merichar"
                   ><tr
                     ><th scope="row"
@@ -366,20 +390,53 @@ const imageUrl = `https://qrnegie.andrew.cmu.edu/qr.svg?${query}`;</code></pre>
                     for no line.</td
                   ><td>None</td></tr
                 >
+                <!-- options:start -->
                 <tr
                   ><th scope="row"><code>icon</code></th
                   ><td
-                    >A
+                    >With <code>style=icon</code> (<a href="styles.html#style-icon">Center Icon</a>)
+                    only. A
                     <a class="external" href="https://icons.getbootstrap.com/">Bootstrap Icons</a>
-                    name, like <code>wifi</code> or <code>calendar-event</code>. Used only with
-                    <code>style=icon</code>. <a href="icons.json"><code>/icons.json</code></a> lists
-                    the available names. The Builder picks an icon for the content type unless you
-                    choose one.</td
+                    name, like <code>wifi</code> or <code>calendar-event</code>.
+                    <a href="icons.json"><code>/icons.json</code></a> lists the available names. The
+                    Builder picks an icon for the content type unless you choose one.</td
                   ><td><code>link-45deg</code></td></tr
                 >
+                <template data-collection="ideate"
+                  ><tr
+                    ><th scope="row"><code>frame</code></th
+                    ><td
+                      >With <code>style=circuit-board</code> (<a
+                        href="styles.html#style-circuit-board"
+                        >Circuit Board</a
+                      >
+                      <span class="cmu-pill cmu-pill--outline">Unlisted</span>) only. Whether to
+                      draw the round board around the code: <code>on</code>, or <code>off</code> for
+                      the traces and wordmark alone on white.</td
+                    ><td><code>on</code></td></tr
+                  ><tr
+                    ><th scope="row"><code>wires</code></th
+                    ><td
+                      >With <code>style=breadboard</code> (<a href="styles.html#style-breadboard"
+                        >Breadboard</a
+                      >
+                      <span class="cmu-pill cmu-pill--outline">Unlisted</span>) only. The jumper
+                      wires' colors: <code>color</code> for red, blue, green, purple, brown and
+                      black, or <code>black</code> for black only.</td
+                    ><td><code>color</code></td></tr
+                  ></template
+                >
+                <template data-collection="merichar"></template>
+                <template data-collection="mjs"></template>
+                <template data-collection="scc"></template>
+                <template data-collection="thetartan"></template>
+                <!-- options:end -->
               </tbody></table
             >
-            <p>Supply each parameter once. Unknown parameter names are rejected.</p>
+            <p
+              >Supply each parameter once. Unknown parameter names are rejected. A style's own
+              options work only with that style; other styles ignore them.</p
+            >
             <h2 id="embedding" class="rule-top">Embedding and Downloads</h2>
             <p
               >Use an image URL directly in HTML. Escape its query separators as
@@ -447,7 +504,8 @@ const imageUrl = `https://qrnegie.andrew.cmu.edu/qr.svg?${query}`;</code></pre>
                   ><th scope="row"><code>generate_qr</code></th
                   ><td
                     ><code>text</code>; optional <code>style</code>, <code>width</code>,
-                    <code>above</code>, <code>below</code> and <code>icon</code></td
+                    <code>above</code>, <code>below</code>, <code>icon</code> and
+                    <code>options</code></td
                   ><td>A PNG image, SVG and PNG URLs, and HTML with the image's dimensions</td></tr
                 >
               </tbody></table
@@ -455,7 +513,9 @@ const imageUrl = `https://qrnegie.andrew.cmu.edu/qr.svg?${query}`;</code></pre>
             <p
               >For <code>generate_qr</code>, use the same parameter meanings and defaults as image
               URLs. Pass <code>width</code> as an integer from 96 to 2048; a style or payload may
-              require a higher minimum. These are tool arguments, not a query string:</p
+              require a higher minimum. Pass a style's own options in <code>options</code>, by name
+              (Center Icon's <code>icon</code> also works on its own). These are tool arguments, not
+              a query string:</p
             >
             <pre class="cmu-snippet"><code>{
   "text": "https://www.cmu.edu/",

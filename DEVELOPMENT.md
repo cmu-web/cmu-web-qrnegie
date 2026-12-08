@@ -174,6 +174,25 @@ npm run examples
 
 The hero encodes `https://qrnegie.andrew.cmu.edu/`.
 
+## Add a Style Option
+
+A style option is a parameter that one style reads besides `text`, `style`,
+`width`, `above` and `below`, such as Center Icon's `icon`. Declare it in
+`STYLE_OPTIONS` in `src/style-info.ts`: its name, its Builder label, its
+Reference description (in HTML), its default and, for a fixed set of
+choices, its values with a Builder label for each. Image URLs and
+`generate_qr` (in its `options` object) accept it and pass it to the
+renderer in `labels.options`. A value outside its values is an error; with
+no values, the style checks the value itself. Other styles ignore it, so
+two styles can give the same name different meanings.
+
+`make docs` adds the option's row to the Reference's parameters and, when
+it has values, a menu to the Builder that shows while its style is chosen.
+An unlisted style's options appear only in its collection's views, where
+the Reference marks the style with an Unlisted pill. A released option is a
+promise to that style's users: keep its values working, or make a major
+version.
+
 ## Add an Unlisted Collection
 
 A collection is a set of styles made for one group, such as an office or an
@@ -217,8 +236,10 @@ These steps add Basic Sweepstakes, for a made-up Sweepstakes collection:
    leaves no room for the logo…").
 6. **Docs and examples:** `make docs` regenerates the Builder's menu,
    the Styles cards and the Reference table, the collection's sections
-   included, and `npm run examples` renders its example image. Credit the
-   artwork's source in About.
+   included, and `npm run examples` renders its example image. A
+   collection appears only in its `?collection=` views: leave it out of
+   About and the other pages, and don't name where its artwork came from
+   in the site, code comments or commit messages.
 7. **Check it** with `make check`. The tests confirm every collection
    style is unlisted and every listed style is in a group.
 

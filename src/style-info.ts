@@ -21,6 +21,11 @@ export const STYLES = [
   "tic-tac-toe",
   "tartan-logo",
   "mosaic-tartan",
+  "ideate-logo",
+  "circuit-board",
+  "breadboard",
+  "laser-cut",
+  "sewing-machine",
 ] as const;
 export type QrStyle = (typeof STYLES)[number];
 export const STYLE_NAMES: Record<QrStyle, string> = {
@@ -46,6 +51,11 @@ export const STYLE_NAMES: Record<QrStyle, string> = {
   "carnival-tent": "Basic Carnival",
   "sea-battle": "Sea Battle",
   "tic-tac-toe": "Tic-Tac-Toe",
+  "ideate-logo": "Basic IDeATe",
+  "circuit-board": "Circuit Board",
+  breadboard: "Breadboard",
+  "laser-cut": "Laser Cut",
+  "sewing-machine": "Sewing Machine",
 };
 export const MIN_MODULE: Record<QrStyle, number> = {
   plain: 3,
@@ -70,6 +80,11 @@ export const MIN_MODULE: Record<QrStyle, number> = {
   "carnival-tent": 3,
   "sea-battle": 5,
   "tic-tac-toe": 5,
+  "ideate-logo": 3,
+  "circuit-board": 5,
+  breadboard: 5,
+  "laser-cut": 5,
+  "sewing-machine": 5,
 };
 // Shared by the renderer, Builder, reference pages and MCP guidance
 export const ERROR_CORRECTION: Record<QrStyle, "M" | "H"> = {
@@ -95,6 +110,11 @@ export const ERROR_CORRECTION: Record<QrStyle, "M" | "H"> = {
   "carnival-tent": "H",
   "sea-battle": "H",
   "tic-tac-toe": "H",
+  "ideate-logo": "H",
+  "circuit-board": "H",
+  breadboard: "H",
+  "laser-cut": "H",
+  "sewing-machine": "H",
 };
 // The listed styles, by group, in the Builder, Styles and Reference. Styles in
 // a collection aren't listed here.
@@ -114,6 +134,10 @@ export const STYLE_GROUPS: Record<string, readonly QrStyle[]> = {
 // Each collection: a line under its name saying what the designs share, and
 // its styles
 export const COLLECTIONS: Record<string, { description: string; styles: readonly QrStyle[] }> = {
+  ideate: {
+    description: "Each design comes from IDeATe's labs and shops, with the IDeATe wordmark.",
+    styles: ["ideate-logo", "circuit-board", "breadboard", "laser-cut", "sewing-machine"],
+  },
   merichar: {
     description:
       "Each design comes from whatever was on the desk that day. Any theme you find is a coincidence.",
@@ -136,6 +160,54 @@ export const COLLECTIONS: Record<string, { description: string; styles: readonly
 export const LISTED_STYLES = STYLES.filter(
   (style) => !Object.values(COLLECTIONS).some((c) => c.styles.includes(style)),
 );
+// Options a style takes besides text, style, width, above and below: each a
+// parameter in image URLs and generate_qr that only its style reads. Another
+// style ignores it. With values, it takes one of them (each value's Builder
+// label beside it); without, the style checks it. The description is the
+// Reference's, in HTML. The Builder, Styles and Reference show a style's
+// options with the style, so an unlisted style's stay as unlisted as it is.
+export interface StyleOption {
+  name: string;
+  label: string;
+  description: string;
+  default: string;
+  values?: Record<string, string>;
+}
+export const STYLE_OPTIONS: Partial<Record<QrStyle, readonly StyleOption[]>> = {
+  icon: [
+    {
+      name: "icon",
+      label: "Icon",
+      description:
+        'A <a class="external" href="https://icons.getbootstrap.com/">Bootstrap Icons</a> name, like <code>wifi</code> or <code>calendar-event</code>. <a href="icons.json"><code>/icons.json</code></a> lists the available names. The Builder picks an icon for the content type unless you choose one.',
+      default: "link-45deg",
+    },
+  ],
+  "circuit-board": [
+    {
+      name: "frame",
+      label: "Frame",
+      description:
+        "Whether to draw the round board around the code: <code>on</code>, or <code>off</code> for the traces and wordmark alone on white.",
+      default: "on",
+      values: { on: "Show", off: "Hide" },
+    },
+  ],
+  breadboard: [
+    {
+      name: "wires",
+      label: "Wires",
+      description:
+        "The jumper wires' colors: <code>color</code> for red, blue, green, purple, brown and black, or <code>black</code> for black only.",
+      default: "color",
+      values: { color: "Colorful", black: "Black" },
+    },
+  ],
+};
+// Every option's name, for the image URL's parameter check
+export const OPTION_NAMES = [
+  ...new Set(Object.values(STYLE_OPTIONS).flatMap((options) => options.map(({ name }) => name))),
+];
 export const STYLE_DETAILS: Record<QrStyle, { description: string; example: string }> = {
   "tartan-logo": {
     description: "The Tartan newspaper's emblem in the center of a QR code made of black squares.",
@@ -233,6 +305,26 @@ export const STYLE_DETAILS: Record<QrStyle, { description: string; example: stri
     description:
       "A game played out on notebook paper, with the big # drawn in pencil: the code's dark squares are X's in marker, with a few red O's among them.",
     example: "https://www.cmu.edu/",
+  },
+  "ideate-logo": {
+    description: "The IDeATe wordmark in the middle of a QR code made of black squares.",
+    example: "https://ideate.cmu.edu/",
+  },
+  "circuit-board": {
+    description: "A round circuit board, with the QR code drawn in navy traces ending in rings.",
+    example: "https://ideate.cmu.edu/",
+  },
+  breadboard: {
+    description: "A solderless breadboard, with the QR code laid out in jumper wires and pins.",
+    example: "https://ideate.cmu.edu/",
+  },
+  "laser-cut": {
+    description: "A finger-jointed plywood panel on a laser cutter, with the QR code engraved.",
+    example: "https://ideate.cmu.edu/",
+  },
+  "sewing-machine": {
+    description: "Linen on a sewing machine, with the QR code satin-stitched in violet thread.",
+    example: "https://ideate.cmu.edu/",
   },
   "carnival-tent": {
     description:

@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   /* collections:start */
-  const COLLECTIONS = ["merichar", "mjs", "scc", "thetartan"];
+  const COLLECTIONS = ["ideate", "merichar", "mjs", "scc", "thetartan"];
   /* collections:end */
   var COOKIE = "qrnegie-collections",
     list = [],

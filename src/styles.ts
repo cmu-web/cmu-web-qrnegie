@@ -133,3 +133,32 @@ export function frame(style: QrStyle, total: number): string {
     }
   return out;
 }
+
+// The clear spot nearest the center (or `down` of the way down) for a
+// width-by-height mark, ending no higher than row `lowest`: away from the
+// finder patterns and covering no function module, including alignment
+// patterns in dense codes
+export function clearSpot(
+  modules: BitMatrix,
+  width: number,
+  height: number,
+  down = 0.5,
+  lowest = 0,
+) {
+  const n = modules.size;
+  let best: { x: number; y: number; distance: number } | undefined;
+  // Right of the bottom-left finder, a mark may run to the bottom edge
+  for (let y = Math.max(9, lowest - height); y + height <= n; y++)
+    for (let x = 9; x + width <= n - 8; x++) {
+      let clear = true;
+      for (let dy = 0; dy < height && clear; dy++)
+        for (let dx = 0; dx < width; dx++)
+          if (modules.isReserved(y + dy, x + dx)) {
+            clear = false;
+            break;
+          }
+      const distance = (x + width / 2 - n / 2) ** 2 + (y + height / 2 - n * down) ** 2;
+      if (clear && (!best || distance < best.distance)) best = { x, y, distance };
+    }
+  return best;
+}

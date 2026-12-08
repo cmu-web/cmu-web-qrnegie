@@ -1,9 +1,9 @@
 import QRCode from "qrcode";
-import { ERROR_CORRECTION } from "./style-info";
+import { ERROR_CORRECTION, STYLE_NAMES, STYLE_OPTIONS } from "./style-info";
 import sharp from "sharp";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { BORDER, MIN_MODULE, frame, styledCells, type QrStyle } from "./styles";
+import { BORDER, MIN_MODULE, clearSpot, frame, styledCells, type QrStyle } from "./styles";
 import { DRAGON_HEIGHT, DRAGON_WIDTH, dragon, mosaicDragonCells } from "./dragon";
 import { GLYPHS } from "./glyphs";
 import { CAP, emFor, lettering } from "./lettering";
@@ -13,6 +13,7 @@ import { goBoard, seaBattle, ticTacToe } from "./games";
 import { TENT_HEIGHT, TENT_WIDTH, tent } from "./tent";
 import { TARTAN_HEIGHT, TARTAN_WIDTH, tartan, mosaicTartanCells } from "./tartan";
 import { punchCard, scantron } from "./cards";
+import { breadboard, circuitBoard, laserCut, sewingMachine, wordmarkSvg } from "./ideate";
 
 export class GenerateError extends Error {
   constructor(
@@ -36,8 +37,28 @@ export interface Labels {
   below?: string;
   // Center Icon's icon: a Bootstrap Icons name
   icon?: string;
+  // The style's own options, by name (STYLE_OPTIONS)
+  options?: Record<string, string>;
 }
 export const LABEL_LIMIT = 40;
+// The style's own options from a request's parameters: each given once, as
+// text, and one of its values when it has them. Other styles' options are
+// left out.
+export function styleOptions(style: QrStyle, given: Record<string, unknown>) {
+  const options: Record<string, string> = {};
+  for (const { name, values } of STYLE_OPTIONS[style] ?? []) {
+    const value = given[name];
+    if (value === undefined) continue;
+    if (typeof value !== "string") throw new GenerateError(`Give ${name} once, as text.`);
+    const choices = values && Object.keys(values);
+    if (choices && !choices.includes(value.trim()))
+      throw new GenerateError(
+        `${STYLE_NAMES[style]} takes ${name}=${choices.slice(0, -1).join(", ")}${choices.length > 1 ? " or " : ""}${choices.at(-1)}.`,
+      );
+    options[name] = value.trim();
+  }
+  return options;
+}
 export function checkLabels(labels: Labels) {
   for (const label of [labels.above, labels.below])
     if (
@@ -71,6 +92,11 @@ const INK: Record<QrStyle, string> = {
   "mosaic-tartan": "#231f20",
   "sea-battle": "#1d3a5c",
   "tic-tac-toe": "#8d939b",
+  "ideate-logo": "black",
+  "circuit-board": "#eef0ff",
+  breadboard: "#6b675e",
+  "laser-cut": "#4a2b16",
+  "sewing-machine": "#3d2470",
 };
 // The image grows taller, with a band for each line outside the code's own
 // margin
@@ -125,35 +151,6 @@ const scotty = readFileSync(join(__dirname, "..", "assets", "scotty-head.svg"), 
   /^<svg[^>]*>|<\/svg>\s*$/g,
   "",
 );
-
-// The clear spot nearest the center (or `down` of the way down) for a
-// width-by-height mark, ending no higher than row `lowest`: away from the
-// finder patterns and covering no function module, including alignment
-// patterns in dense codes
-function clearSpot(
-  modules: QRCode.BitMatrix,
-  width: number,
-  height: number,
-  down = 0.5,
-  lowest = 0,
-) {
-  const n = modules.size;
-  let best: { x: number; y: number; distance: number } | undefined;
-  // Right of the bottom-left finder, a mark may run to the bottom edge
-  for (let y = Math.max(9, lowest - height); y + height <= n; y++)
-    for (let x = 9; x + width <= n - 8; x++) {
-      let clear = true;
-      for (let dy = 0; dy < height && clear; dy++)
-        for (let dx = 0; dx < width; dx++)
-          if (modules.isReserved(y + dy, x + dx)) {
-            clear = false;
-            break;
-          }
-      const distance = (x + width / 2 - n / 2) ** 2 + (y + height / 2 - n * down) ** 2;
-      if (clear && (!best || distance < best.distance)) best = { x, y, distance };
-    }
-  return best;
-}
 
 // Wean Hall's "turtle head," straight on: the tall block of concrete form
 // panels (joints staggered row to row) over the dark entrance, with Clark
@@ -351,7 +348,10 @@ export async function qrSvg(
   labels = {
     ...(labels.above?.trim() && { above: labels.above.trim() }),
     ...(labels.below?.trim() && { below: labels.below.trim() }),
-    ...(labels.icon?.trim() && { icon: labels.icon.trim() }),
+    ...((labels.options?.icon ?? labels.icon)?.trim() && {
+      icon: (labels.options?.icon ?? labels.icon)!.trim(),
+    }),
+    ...(labels.options && { options: labels.options }),
   };
   // No artwork covers Basic Black's, Tilted Square's or Block Monogram's
   // modules: medium error correction keeps their codes less dense
@@ -381,6 +381,10 @@ export async function qrSvg(
     "go-board": goBoard,
     "sea-battle": seaBattle,
     "tic-tac-toe": ticTacToe,
+    "circuit-board": circuitBoard,
+    breadboard,
+    "laser-cut": laserCut,
+    "sewing-machine": sewingMachine,
   } as const;
   if (style in framed)
     try {
@@ -474,6 +478,24 @@ export async function qrSvg(
         "This content leaves no room for The Tartan logo. Choose Basic Black or a shorter URL.",
       );
     mark = `<rect x="${spot.x}" y="${spot.y}" width="${width + 2}" height="${height + 2}" fill="white" shape-rendering="crispEdges"/><svg x="${spot.x + 1}" y="${spot.y + 1}" width="${width}" height="${height}" viewBox="0 0 ${TARTAN_WIDTH} ${TARTAN_HEIGHT}">${tartan}</svg>`;
+  }
+  if (style === "ideate-logo") {
+    // Basic IDeATe, as Basic Scotty: the wordmark, about a third of the
+    // code's width since it's short, on a white patch with a module of space
+    // around it; smaller when a dense code leaves no room
+    const word = wordmarkSvg("black");
+    let spot: { x: number; y: number } | undefined,
+      width = Math.max(6, Math.floor(n * 0.32)),
+      height = 0;
+    for (; width >= 5; width--) {
+      height = Math.max(1, Math.round((width * word.height) / word.width));
+      if ((spot = clearSpot(modules, width + 2, height + 2))) break;
+    }
+    if (!spot)
+      throw new GenerateError(
+        "This content leaves no room for the wordmark. Choose Basic Black or a shorter URL.",
+      );
+    mark = `<rect x="${spot.x}" y="${spot.y}" width="${width + 2}" height="${height + 2}" fill="white" shape-rendering="crispEdges"/><svg x="${spot.x + 1}" y="${spot.y + 1}" width="${width}" height="${height}" viewBox="0 0 ${word.width} ${word.height}">${word.body}</svg>`;
   }
   if (style === "icon") {
     // The icon in CMU red, about a fifth of the code's width, in a white

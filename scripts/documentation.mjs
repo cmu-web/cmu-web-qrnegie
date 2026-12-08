@@ -12,6 +12,7 @@ const {
   STYLE_GROUPS,
   STYLE_DETAILS,
   COLLECTIONS,
+  STYLE_OPTIONS,
 } = require("../dist/style-info.js");
 // The live site, for links people send
 const SITE = "https://qrnegie.andrew.cmu.edu";
@@ -87,6 +88,36 @@ const builder = [
       `<optgroup label="Unlisted: ${esc(key)}">${styles.map(option).join("")}</optgroup>`,
   ),
 ].join("\n");
+// Each style's options. Reference: a Parameters row per option, saying which
+// style reads it, with an Unlisted pill after an unlisted style's name.
+// Builder: a menu per option with values, shown while its style is chosen
+// (js/qr.js).
+// Center Icon's icon has its own picker on the Builder.
+const optionsOf = (id) => STYLE_OPTIONS[id] ?? [];
+const optionRow =
+  (id, unlisted = false) =>
+  (o) =>
+    `<tr><th scope="row"><code>${esc(o.name)}</code></th><td>With <code>style=${id}</code> (<a href="styles.html#style-${id}">${esc(STYLE_NAMES[id])}</a>${unlisted ? ` <span class="cmu-pill cmu-pill--outline">Unlisted</span>` : ""}) only. ${o.description}</td><td><code>${esc(o.default)}</code></td></tr>`;
+const parameters = [
+  listed.flatMap(({ id }) => optionsOf(id).map(optionRow(id))).join("\n"),
+  templates((_, styles) => styles.flatMap((id) => optionsOf(id).map(optionRow(id, true))).join("")),
+].join("\n");
+const control = (id) =>
+  optionsOf(id)
+    .filter((o) => o.values)
+    .map(
+      (o) =>
+        `<div data-qr-option="${id}" hidden><label for="qr-option-${id}-${esc(o.name)}">${esc(o.label)}</label><select id="qr-option-${id}-${esc(o.name)}" name="${esc(o.name)}" data-default="${esc(o.default)}">${Object.entries(
+          o.values,
+        )
+          .map(([value, label]) => `<option value="${esc(value)}">${esc(label)}</option>`)
+          .join("")}</select></div>`,
+    )
+    .join("");
+const controls = [
+  listed.map(({ id }) => control(id)).join(""),
+  templates((_, styles) => styles.map(control).join("")),
+].join("\n");
 // The collections' keys, for js/collections.js
 const names = `const COLLECTIONS = ${JSON.stringify(collections.map(([key]) => key))};`;
 let stale = false;
@@ -94,6 +125,8 @@ for (const [file, marker, body] of [
   ["docs/styles.html", "styles", gallery],
   ["docs/styles.html", "unlisted", unlistedGallery],
   ["docs/reference.html", "reference", reference],
+  ["docs/reference.html", "options", parameters],
+  ["docs/builder.html", "builder-options", controls],
   ["docs/builder.html", "builder-styles", builder],
   ["docs/js/collections.js", "collections", names],
 ]) {
