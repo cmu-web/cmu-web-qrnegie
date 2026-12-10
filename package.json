@@ -22,7 +22,8 @@
     "docs": "npm run build && node scripts/documentation.mjs",
     "check:docs": "npm run build && node scripts/documentation.mjs --check",
     "kilt": "cmu-web-kilt-links docs",
-    "check:kilt": "cmu-web-kilt-links --check docs"
+    "check:kilt": "cmu-web-kilt-links --check docs",
+    "check:links": "node scripts/check-links.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
