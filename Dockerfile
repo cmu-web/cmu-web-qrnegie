@@ -1,6 +1,6 @@
 # The project's only Node version. Pinned by digest (multi-platform index);
 # Dependabot proposes updates.
-FROM docker.io/library/node:26-bookworm-slim@sha256:5df79989ed685e09f0a98019db4cebfb22fb9df1a53c0161664a011f7ff6b0f1 AS base
+FROM docker.io/library/node:26-bookworm-slim@sha256:4a5807762790d6e489c993634938788d597859e636be4c5219f4f3690119ba2f AS base
 RUN npm install --global npm@12.2.1
 WORKDIR /app
 EXPOSE 3000
